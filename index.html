@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bếp Việt – Công Thức Nấu Ăn</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">🍚</span>
+          <span class="logo-text">Bếp Việt</span>
+        </div>
+        <nav class="nav" id="nav">
+          <a href="#" class="nav-link" onclick="showSection('home')"
+            >Trang chủ</a
+          >
+          <a href="#" class="nav-link" onclick="showSection('recipes')"
+            >Công thức</a
+          >
+          <a href="#" class="nav-link" onclick="showSection('favorites')"
+            >Yêu thích</a
+          >
+          <a href="#" class="nav-link" onclick="showSection('about')"
+            >Giới thiệu</a
+          >
+        </nav>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-tag">✦ Ẩm thực truyền thống Việt Nam</p>
+        <h1 class="hero-title">Nấu ăn ngon<br /><em>mỗi ngày</em></h1>
+        <p class="hero-sub">
+          Khám phá hàng trăm công thức từ các vùng miền, được trình bày chi tiết
+          và dễ thực hiện tại nhà.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showSection('recipes')">
+            Xem công thức
+          </button>
+          <button class="btn btn-ghost" onclick="scrollToSearch()">
+            🔍 Tìm kiếm
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="stat-recipes">0</strong><span>Công thức</span>
+          </div>
+          <div class="stat">
+            <strong id="stat-categories">0</strong><span>Danh mục</span>
+          </div>
+          <div class="stat">
+            <strong id="stat-favorites">0</strong><span>Yêu thích</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll" onclick="showSection('recipes')">↓</div>
+    </section>
+
+    <!-- RECIPES SECTION -->
+    <section class="section" id="recipes" style="display: none">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Công Thức Nấu Ăn</h2>
+          <p class="section-sub">Tìm kiếm và lọc theo sở thích của bạn</p>
+        </div>
+
+        <!-- SEARCH & FILTER -->
+        <div class="toolbar" id="search-bar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Tìm tên món ăn..."
+              oninput="searchRecipes()"
+            />
+            <button
+              class="clear-btn"
+              id="clearBtn"
+              onclick="clearSearch()"
+              style="display: none"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="filter-wrap">
+            <select
+              id="categoryFilter"
+              class="filter-select"
+              onchange="filterByCategory()"
+            >
+              <option value="all">Tất cả danh mục</option>
+              <option value="Canh">🥣 Canh &amp; Súp</option>
+              <option value="Xào">🥘 Món xào</option>
+              <option value="Luộc">🥚 Món luộc</option>
+              <option value="Nướng">🔥 Món nướng</option>
+              <option value="Tráng miệng">🍮 Tráng miệng</option>
+              <option value="Cơm">🍚 Cơm &amp; Bún</option>
+            </select>
+            <select
+              id="difficultyFilter"
+              class="filter-select"
+              onchange="filterByCategory()"
+            >
+              <option value="all">Mọi độ khó</option>
+              <option value="Dễ">⭐ Dễ</option>
+              <option value="Trung bình">⭐⭐ Trung bình</option>
+              <option value="Khó">⭐⭐⭐ Khó</option>
+            </select>
+            <button class="btn btn-sm" onclick="sortRecipes()">
+              ⇅ Sắp xếp
+            </button>
+          </div>
+        </div>
+
+        <div class="result-info" id="resultInfo"></div>
+
+        <!-- RECIPE GRID -->
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <div class="empty-state" id="emptyState" style="display: none">
+          <p>😔 Không tìm thấy công thức phù hợp.</p>
+          <button class="btn btn-sm" onclick="clearSearch()">Xóa bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECIPE DETAIL MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+      <div class="modal" id="modal">
+        <button class="modal-close" onclick="closeRecipeModal()">✕</button>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- FAVORITES SECTION -->
+    <section class="section" id="favorites" style="display: none">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">❤️ Món Yêu Thích</h2>
+          <p class="section-sub">Danh sách công thức bạn đã lưu</p>
+        </div>
+        <div class="recipe-grid" id="favGrid"></div>
+        <div class="empty-state" id="favEmpty" style="display: none">
+          <p>
+            💔 Bạn chưa lưu món nào.<br />Hãy nhấn ❤️ trên các công thức để lưu
+            lại!
+          </p>
+          <button class="btn btn-primary" onclick="showSection('recipes')">
+            Khám phá ngay
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about" style="display: none">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2 class="section-title">Về Bếp Việt</h2>
+            <p>
+              Bếp Việt là nơi lưu giữ và chia sẻ những công thức nấu ăn truyền
+              thống của người Việt Nam, từ những món đơn giản hàng ngày đến
+              những đặc sản vùng miền độc đáo.
+            </p>
+            <p>
+              Chúng tôi tin rằng mỗi bữa ăn không chỉ là dinh dưỡng, mà còn là
+              sợi dây kết nối gia đình và văn hóa.
+            </p>
+            <div class="about-features">
+              <div class="feature">1. Công thức rõ ràng, chi tiết</div>
+              <div class="feature">2. Mẹo hay từ các đầu bếp</div>
+              <div class="feature">3. Lưu yêu thích dễ dàng</div>
+              <div class="feature">4. Tìm kiếm thông minh</div>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="about-card salad">
+              <img src="image/salad.jpg" alt="salad" class="about-card" />
+            </div>
+            <div class="about-card noodle">
+              <img src="image/noodle.jpg" alt="noodle" class="about-card" />
+            </div>
+            <div class="about-card soup">
+              <img src="image/soup.jpg" alt="soup" class="about-card" />
+            </div>
+            <div class="about-card meatball">
+              <img src="image/meatball.jpg" alt="meatball" class="about-card" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon"> </span>
+          <span class="logo-text">Bếp Việt</span>
+        </div>
+        <p class="footer-copy">© Bếp Việt – Bài tập lớn môn Phát triển Web</p>
+      </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
